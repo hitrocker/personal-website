@@ -87,11 +87,11 @@ const rowOffsets = skillGroups.map((_, index) =>
 );
 
 const TASKS: Task[] = [
-  { wid: "profile", href: "#about", label: "Profile.exe" },
-  { wid: "experience", href: "#experience", label: "Experience.log" },
-  { wid: "projects", href: "#projects", label: "Projects.dir" },
-  { wid: "skills", href: "#skills", label: "Skills.dbf" },
-  { wid: "contact", href: "#contact", label: "Command.com" },
+  { wid: "profile", href: "#about", label: "Profile.exe", short: "About" },
+  { wid: "experience", href: "#experience", label: "Experience.log", short: "Work" },
+  { wid: "projects", href: "#projects", label: "Projects.dir", short: "Projects" },
+  { wid: "skills", href: "#skills", label: "Skills.dbf", short: "Skills" },
+  { wid: "contact", href: "#contact", label: "Command.com", short: "Contact" },
 ];
 
 export function RetroDesktop() {
@@ -193,12 +193,12 @@ export function RetroDesktop() {
 
         {/* 3. Telemetry gauges */}
         <Win wid="perfmon" title="PERFMON.EXE - Live Telemetry & System Gauges" right="BUS: PLAY-STORE // EVAL-LAB">
-          <div className="grid gap-4 bg-[#c0c0c0] p-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-2 bg-[#c0c0c0] p-2 sm:gap-4 sm:p-4 lg:grid-cols-4">
             {GAUGES.map((gauge) => (
-              <div key={gauge.label} className="r-sunken r-paper p-5">
+              <div key={gauge.label} className="r-sunken r-paper p-3 sm:p-5">
                 <p className="r-label text-[12px] text-[#005f5a]">{gauge.label}</p>
-                <p className="mt-3 flex items-baseline gap-2">
-                  <span className="r-ui text-[2rem] leading-none font-bold">{gauge.value}</span>
+                <p className="mt-3 flex flex-wrap items-baseline gap-x-2">
+                  <span className="r-ui text-[1.6rem] leading-none font-bold sm:text-[2rem]">{gauge.value}</span>
                   <span className="r-label text-[12px] text-[#3e4949]">{gauge.unit}</span>
                 </p>
                 <p className="mt-2 r-label text-[12px] text-[#1f6f1f]">{gauge.note}</p>
@@ -278,7 +278,7 @@ export function RetroDesktop() {
                   <span className="hidden shrink-0 text-[12px] tracking-[0.06em] sm:inline">{project.kind.toUpperCase()}</span>
                 </div>
                 <div className="r-paper flex flex-1 flex-col p-5">
-                  <div className="r-sunken r-bezel mx-auto w-full max-w-[420px] bg-black p-1">
+                  <div className="r-sunken r-bezel mx-auto w-full max-w-[300px] bg-black p-1 sm:max-w-[420px]">
                     <ProjectVisual project={project} />
                   </div>
                   <h3 className="r-ui mt-5 text-[1.4rem] leading-tight font-bold uppercase">{project.name}</h3>
@@ -391,7 +391,7 @@ export function RetroDesktop() {
                 &gt;&gt; [STATUS: OPEN] {contact.heading} {contact.headingAccent}
               </p>
               <p className="mt-1 text-[#9cff9c]/80">{contact.body}</p>
-              <p className="mt-6 r-label text-[13px] text-white">--- NEW MESSAGE TO {profile.name.toUpperCase()} ---</p>
+              <p className="mt-6 r-label text-[13px] text-white">--- NEW MESSAGE<span className="hidden sm:inline"> TO {profile.name.toUpperCase()}</span> ---</p>
               <RetroContact />
             </div>
           </div>

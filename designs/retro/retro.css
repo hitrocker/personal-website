@@ -62,8 +62,10 @@
   border-right: 2px solid #fff;
   border-bottom: 2px solid #fff;
 }
-.r-btn {
+.r-btn:not(.hidden) {
   display: inline-flex;
+}
+.r-btn {
   align-items: center;
   gap: 6px;
   background: var(--r-gray);
@@ -276,6 +278,11 @@
   padding: 6px 10px;
   border-bottom: 1px dotted #c8c8c8;
 }
+@media (max-width: 639px) {
+  .r-table td {
+    padding: 4px 10px;
+  }
+}
 .r-table tr:hover td {
   background: var(--r-navy);
   color: #fff;
@@ -294,6 +301,14 @@
   position: sticky;
   top: 0;
   z-index: 40;
+}
+/* Phones: five evenly shared, finger-sized taskbar buttons (no sideways scrolling). */
+@media (max-width: 639px) {
+  .r-taskbar nav .r-btn {
+    padding: 9px 4px;
+    font-size: 12px;
+    letter-spacing: 0.02em;
+  }
 }
 .r-taskbar {
   position: fixed;
