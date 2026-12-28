@@ -97,7 +97,7 @@ export function ArcadeCabinet() {
           <button type="button" className="r-btn" data-sfx="blip" onClick={() => go(index - 1)} aria-label="Previous game">
             ◀ PREV
           </button>
-          <div className="flex gap-1.5" role="tablist" aria-label="Choose a game">
+          <div className="flex" role="tablist" aria-label="Choose a game">
             {projects.map((p, i) => (
               <button
                 key={p.id}
@@ -107,8 +107,10 @@ export function ArcadeCabinet() {
                 aria-selected={i === index}
                 aria-label={p.name}
                 onClick={() => go(i)}
-                className={`h-3 w-3 border border-black ${i === index ? "bg-[#2e7d78]" : "bg-white"}`}
-              />
+                className="p-1.5"
+              >
+                <span className={`block h-3 w-3 border border-black ${i === index ? "bg-[#2e7d78]" : "bg-white"}`} />
+              </button>
             ))}
           </div>
           <button type="button" className="r-btn" data-sfx="blip" onClick={() => go(index + 1)} aria-label="Next game">
