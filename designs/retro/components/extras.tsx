@@ -71,7 +71,7 @@ export function WallpaperMenu() {
     <div ref={ref} className="relative">
       <button
         type="button"
-        className="r-btn px-2 py-0.5 text-[11px]"
+        className="r-btn px-2 py-0.5 text-[12px]"
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label="Display properties"
@@ -85,7 +85,7 @@ export function WallpaperMenu() {
             <span>Display Properties</span>
           </div>
           <div className="grid gap-1 bg-[#c0c0c0] p-2">
-            <p className="r-label text-[11px]">WALLPAPER:</p>
+            <p className="r-label text-[12px]">WALLPAPER:</p>
             {WALLPAPERS.map((w) => (
               <button
                 key={w.id}

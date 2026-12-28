@@ -58,7 +58,7 @@ export function ArcadeCabinet() {
     >
       <div className="r-title r-title--teal">
         <span>ARCADE.EXE — NOW PLAYING</span>
-        <span className="shrink-0 bg-[#2e5f5c] px-1.5 text-[10px] tabular-nums">
+        <span className="shrink-0 bg-[#2e5f5c] px-1.5 text-[12px] tabular-nums">
           [{index + 1}/{projects.length}]
         </span>
       </div>
@@ -72,7 +72,7 @@ export function ArcadeCabinet() {
             </div>
             <div className="r-arcade-scan pointer-events-none absolute inset-0" aria-hidden="true" />
           </div>
-          <div className="mt-2 flex items-center justify-between px-0.5 r-label text-[10px] text-[#33ff33]">
+          <div className="mt-2 flex items-center justify-between px-0.5 r-label text-[12px] text-[#33ff33]">
             <span>● ON AIR</span>
             <span>{project.kind.toUpperCase()}</span>
           </div>
@@ -80,11 +80,10 @@ export function ArcadeCabinet() {
 
         {/* Cartridge label */}
         <div className="mt-3" aria-live="polite">
-          <h2 className="r-headline text-[1.25rem]">
-            {project.name} <span className="text-[13px] text-[#2e7d78]">{"// "}{project.role}</span>
-          </h2>
-          <p className="mt-1.5 text-[12.5px] leading-5 text-[#3e4949]">{project.summary}</p>
-          <div className="mt-2.5 flex flex-wrap gap-1.5">
+          <h2 className="r-headline text-[1.3rem]">{project.name}</h2>
+          <p className="mt-1 r-label text-[13px] text-[#005f5a]">{project.role.toUpperCase()}</p>
+          <p className="r-prose mt-2 text-[15px] leading-[1.6] text-[#3e4949]">{project.summary}</p>
+          <div className="mt-3 flex flex-wrap gap-2">
             {project.stack.slice(0, 4).map((item) => (
               <span key={item} className="r-chip">
                 {item}
