@@ -231,7 +231,7 @@ export function DosPrompt() {
         />
       </label>
       <div className="mt-3 flex flex-wrap items-center gap-1.5" aria-label="Quick commands">
-        <span className="r-label text-[11px] text-[#9cff9c]/70">QUICK:</span>
+        <span className="r-label text-[12px] text-[#9cff9c]/70">QUICK:</span>
         {CHIPS.map((chip) => (
           <button
             key={chip}
@@ -256,7 +256,7 @@ export function TerminalShortcut() {
   return (
     <button
       type="button"
-      className="r-btn px-2 py-0.5 text-[11px]"
+      className="r-btn px-2 py-0.5 text-[12px]"
       aria-label="Open the terminal"
       onClick={() => {
         const input = document.querySelector<HTMLInputElement>("input.r-dos-input");

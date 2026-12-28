@@ -19,8 +19,8 @@
   background-size: 16px 16px;
   color: #000;
   font-family: var(--font-space-mono), "Courier New", monospace;
-  font-size: 13px;
-  line-height: 1.55;
+  font-size: 15px;
+  line-height: 1.6;
   padding-bottom: 64px;
 }
 .retro-root ::selection {
@@ -35,6 +35,13 @@
   font-family: var(--font-courier-prime), "Courier New", monospace;
   font-weight: 700;
   letter-spacing: 0.06em;
+}
+.r-prose {
+  font-family: var(--font-space-grotesk), system-ui, sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 68ch;
 }
 .r-term {
   font-family: var(--font-vt323), "Courier New", monospace;
@@ -65,10 +72,10 @@
   border-right: 2px solid var(--r-shadow);
   border-bottom: 2px solid var(--r-shadow);
   box-shadow: 1px 1px 0 #000;
-  padding: 5px 12px;
+  padding: 6px 14px;
   font-family: var(--font-courier-prime), "Courier New", monospace;
   font-weight: 700;
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 0.05em;
   color: #000;
   text-transform: uppercase;
@@ -110,12 +117,12 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 3px 4px 3px 8px;
+  padding: 4px 4px 4px 10px;
   background: linear-gradient(90deg, #000080, #1084d0);
   color: #fff;
   font-family: var(--font-courier-prime), "Courier New", monospace;
   font-weight: 700;
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 0.03em;
 }
 .r-title--teal {
@@ -140,8 +147,8 @@
 .r-menu {
   display: flex;
   gap: 14px;
-  padding: 2px 8px;
-  font-size: 12px;
+  padding: 3px 10px;
+  font-size: 13px;
   border-bottom: 1px solid var(--r-dark);
 }
 .r-menu span::first-letter {
@@ -157,10 +164,10 @@
   border-left: 1px solid var(--r-dark);
   border-right: 1px solid #fff;
   border-bottom: 1px solid #fff;
-  padding: 1px 6px;
+  padding: 2px 8px;
   font-family: var(--font-courier-prime), "Courier New", monospace;
   font-weight: 700;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.04em;
 }
 .r-chip--amber {
@@ -213,7 +220,7 @@
   border: 1px solid rgba(51, 255, 51, 0.45);
   padding: 8px 10px;
   font-family: var(--font-space-mono), monospace;
-  font-size: 13px;
+  font-size: 15px;
   outline: none;
   position: relative;
   z-index: 3;
@@ -252,21 +259,21 @@
   width: 100%;
   border-collapse: collapse;
   background: #fff;
-  font-size: 12px;
+  font-size: 14px;
 }
 .r-table th {
   text-align: left;
   background: var(--r-gray);
   font-family: var(--font-courier-prime), monospace;
   font-weight: 700;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.05em;
-  padding: 3px 8px;
+  padding: 6px 10px;
   border-right: 1px solid var(--r-dark);
   border-bottom: 1px solid var(--r-dark);
 }
 .r-table td {
-  padding: 3px 8px;
+  padding: 6px 10px;
   border-bottom: 1px dotted #c8c8c8;
 }
 .r-table tr:hover td {
@@ -325,9 +332,9 @@
   border-left: 2px solid var(--r-dark);
   border-right: 2px solid #fff;
   border-bottom: 2px solid #fff;
-  padding: 3px 10px;
+  padding: 4px 12px;
   font-family: var(--font-space-mono), monospace;
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 0.02em;
   color: var(--r-ink-2);
 }
@@ -351,8 +358,8 @@
   border-right: 1px solid #d8d2c2;
 }
 .r-btn--lg {
-  padding: 9px 16px;
-  font-size: 13px;
+  padding: 10px 18px;
+  font-size: 14px;
 }
 .r-spec {
   background: #ede6d6;
@@ -480,10 +487,10 @@ body:has(.retro-root) nextjs-portal {
   border: 1px solid rgba(51, 255, 51, 0.5);
   background: rgba(51, 255, 51, 0.06);
   color: var(--r-crt);
-  padding: 1px 8px;
+  padding: 3px 10px;
   font-family: var(--font-courier-prime), monospace;
   font-weight: 700;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.05em;
 }
 .r-dos-chip:hover,

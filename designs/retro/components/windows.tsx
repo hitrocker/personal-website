@@ -27,7 +27,7 @@ export function WinFrame({
       <div className={BARS[variant]}>
         <span>{title}</span>
         <span className="flex shrink-0 items-center gap-2">
-          {right ? <span className="hidden text-[11px] font-bold opacity-90 sm:inline">{right}</span> : null}
+          {right ? <span className="hidden text-[12px] font-bold opacity-90 sm:inline">{right}</span> : null}
           <span className="flex gap-[2px]" aria-hidden="true">
             <span className="r-ctl">_</span>
             <span className="r-ctl">□</span>
@@ -54,17 +54,17 @@ export type Task = { wid: string; href: string; label: string };
 export function Taskbar({ tasks }: { tasks: Task[] }) {
   return (
     <footer className="r-taskbar r-box flex items-center gap-2 px-1.5 py-1 shadow-none">
-      <a href="#about" className="r-btn px-2 py-0.5 text-[11px]">
+      <a href="#about" className="r-btn px-2 py-0.5 text-[12px]">
         <span className="text-[#008080]">▚</span> Start
       </a>
       <nav className="flex min-w-0 flex-1 gap-1.5 overflow-x-auto" aria-label="Windows">
         {tasks.map((task) => (
-          <a key={task.wid} href={task.href} className="r-btn shrink-0 px-2 py-0.5 text-[11px] normal-case">
+          <a key={task.wid} href={task.href} className="r-btn shrink-0 px-2 py-0.5 text-[12px] normal-case">
             {task.label}
           </a>
         ))}
       </nav>
-      <span className="r-sunken shrink-0 bg-[#c0c0c0] px-2 py-0.5 r-label text-[11px]">
+      <span className="r-sunken shrink-0 bg-[#c0c0c0] px-2 py-0.5 r-label text-[12px]">
         <RetroClock />
       </span>
     </footer>

@@ -104,10 +104,10 @@ export function RetroDesktop() {
       {/* 1. Top system menu bar */}
       <header className="r-topbar r-box flex items-center justify-between gap-3 px-2 py-1 shadow-none">
         <div className="flex min-w-0 items-center gap-3">
-          <a href="#about" className="r-btn px-2 py-0.5 text-[11px]">
+          <a href="#about" className="r-btn px-2 py-0.5 text-[12px]">
             <span className="text-[#000080]">■</span> MA/OS
           </a>
-          <nav className="hidden items-center gap-4 r-label text-[12px] lg:flex" aria-label="Sections">
+          <nav className="hidden items-center gap-4 r-label text-[13px] xl:flex" aria-label="Sections">
             {TASKS.map((task) => (
               <a key={task.href} href={task.href} className="hover:bg-[#000080] hover:text-white">
                 [{task.label.split(".")[0]}]
@@ -115,13 +115,10 @@ export function RetroDesktop() {
             ))}
           </nav>
         </div>
-        <div className="flex shrink-0 items-center gap-2 r-label text-[11px]">
+        <div className="flex shrink-0 items-center gap-2 r-label text-[12px]">
           <TerminalShortcut />
           <WallpaperMenu />
-          <span className="r-sunken hidden bg-[#c0c0c0] px-2 py-0.5 sm:inline">
-            <span className="text-[#00860a]">●</span> OPEN TO WORK
-          </span>
-          <a href={profile.cvHref} className="r-btn px-2 py-0.5 text-[11px]">
+          <a href={profile.cvHref} className="r-btn px-2 py-0.5 text-[12px]">
             CV.PDF
           </a>
           <span className="r-sunken bg-[#c0c0c0] px-2 py-0.5">
@@ -130,57 +127,44 @@ export function RetroDesktop() {
         </div>
       </header>
 
-      <main className="mx-auto grid max-w-[1400px] grid-cols-[minmax(0,1fr)] gap-6 px-3 pt-4 sm:px-6 lg:px-10">
-        <div className="flex flex-wrap items-center justify-between gap-2 r-label text-[11px] text-white">
-          <span className="r-path bg-black/30 px-2 py-0.5">C:\PORTFOLIO\{fileName(profile.name)}.EXE</span>
-          <span className="r-path bg-black/30 px-2 py-0.5">STATION: HITROCKER.DEV {"//"} {profile.role.toUpperCase()}</span>
-        </div>
-
+      <main className="mx-auto grid max-w-[1280px] grid-cols-[minmax(0,1fr)] gap-8 px-3 pt-6 sm:gap-12 sm:px-6 sm:pt-10 lg:px-10">
         {/* 2. Profile window */}
-        <Win wid="profile" id="about" title={`C:\\SYS\\WORKSTATION\\PROFILE - ${profile.name} (${profile.role})`} menu>
-          <div className="r-paper grid gap-8 p-4 sm:p-7 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] xl:grid-cols-[minmax(0,1.55fr)_minmax(400px,1fr)]">
+        <Win wid="profile" id="about" title={`PROFILE.EXE - ${profile.name}`} menu>
+          <div className="r-paper grid gap-10 p-5 sm:p-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] xl:grid-cols-[minmax(0,1.55fr)_minmax(380px,1fr)]">
             <div className="min-w-0">
-              <div className="flex flex-wrap gap-2.5">
-                <span className="r-pill">
-                  <span className="text-[#2f8a2f]">●</span> STATUS: {hero.availability.toUpperCase()}
-                </span>
-                {current ? (
-                  <span className="r-pill">
-                    ROLE: {current.role.toUpperCase()} @ {current.organization.toUpperCase()}
-                  </span>
-                ) : null}
-                <span className="r-pill">HITROCKER.DEV {"//"} ONLINE</span>
-              </div>
+              <span className="r-pill">
+                <span className="text-[#1f6f1f]">●</span> {hero.availability.toUpperCase()}
+              </span>
 
-              <p className="mt-6 r-label text-[12px] text-[#2e7d78]">
-                {"// OPERATOR DOSSIER: "}
-                {profile.name.toUpperCase()} [SYS//HITROCKER]
+              <p className="mt-8 r-label text-[13px] text-[#005f5a]">
+                {"// "}
+                {profile.name.toUpperCase()}
               </p>
-              <h1 className="r-headline mt-2 text-[clamp(1.7rem,4.6vw,2.6rem)]">
+              <h1 className="r-headline mt-3 text-[clamp(1.9rem,4.6vw,2.6rem)]">
                 LLM <mark>Engineer</mark> &amp; Software Developer
               </h1>
-              <p className="mt-2 text-[12.5px] text-[#3e4949]">
+              <p className="r-prose mt-4 text-[17px] text-[#3e4949]">
                 {about.heading} {about.headingAccent} Evaluating frontier models since 2024.
               </p>
 
-              <p className="r-lead mt-6 px-4 py-3.5 text-[14px] leading-[1.6rem]">{hero.lead}</p>
+              <p className="r-lead r-prose mt-8 px-5 py-4 text-[17px]">{hero.lead}</p>
 
-              <div className="mt-7 flex flex-wrap gap-3">
+              <div className="mt-8 flex flex-wrap gap-3">
                 <a href={profile.cvHref} className="r-btn r-btn--lg">
-                  <span aria-hidden="true">▤</span> [OPEN RESUME.PDF]
+                  <span aria-hidden="true">▤</span> RESUME.PDF
                 </a>
                 <a href="#projects" className="r-btn r-btn--lg">
-                  <span aria-hidden="true">▢</span> [BROWSE ARTIFACTS.DIR]
+                  <span aria-hidden="true">▢</span> PROJECTS
                 </a>
                 <a href="#contact" className="r-btn r-btn--lg text-[#000080]">
-                  <span aria-hidden="true">▷</span> [MESSAGE / PING]
+                  <span aria-hidden="true">▷</span> CONTACT
                 </a>
               </div>
 
-              <dl className="r-spec mt-6 grid gap-3 px-3 py-3 text-[11.5px] sm:grid-cols-3">
+              <dl className="r-spec mt-8 grid gap-4 px-4 py-4 text-[13px] sm:grid-cols-3">
                 <div>
                   <dt className="text-[#3e4949]">CURRENT ROLE</dt>
-                  <dd className="mt-1 r-label text-[#2e7d78]">
+                  <dd className="mt-1 r-label text-[#005f5a]">
                     {current?.organization.toUpperCase()} [{current?.dates.split("–")[0]?.trim().toUpperCase()} – NOW]
                   </dd>
                 </div>
@@ -200,27 +184,24 @@ export function RetroDesktop() {
         </Win>
 
         <Win wid="readme" title="C:\SYS\README.TXT - Notepad" variant="teal">
-          <div className="r-paper grid gap-3 p-4 text-[13px] leading-6 sm:p-6 md:grid-cols-3">
+          <div className="r-paper grid gap-6 p-5 sm:p-8 lg:grid-cols-3 lg:gap-10">
             {about.paragraphs.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
+              <p key={paragraph} className="r-prose">{paragraph}</p>
             ))}
           </div>
         </Win>
 
         {/* 3. Telemetry gauges */}
         <Win wid="perfmon" title="PERFMON.EXE - Live Telemetry & System Gauges" right="BUS: PLAY-STORE // EVAL-LAB">
-          <div className="grid gap-3 bg-[#c0c0c0] p-3 sm:grid-cols-2 lg:grid-cols-4">
-            {GAUGES.map((gauge, index) => (
-              <div key={gauge.label} className="r-sunken r-paper p-3">
-                <div className="flex justify-between r-label text-[10px]">
-                  <span className="text-[#3e4949]">[GAUGE 0{index + 1}]</span>
-                  <span className="text-[#006565]">{gauge.label}</span>
-                </div>
+          <div className="grid gap-4 bg-[#c0c0c0] p-4 sm:grid-cols-2 lg:grid-cols-4">
+            {GAUGES.map((gauge) => (
+              <div key={gauge.label} className="r-sunken r-paper p-5">
+                <p className="r-label text-[12px] text-[#005f5a]">{gauge.label}</p>
                 <p className="mt-3 flex items-baseline gap-2">
                   <span className="r-ui text-[2rem] leading-none font-bold">{gauge.value}</span>
-                  <span className="r-label text-[11px] text-[#3e4949]">{gauge.unit}</span>
+                  <span className="r-label text-[12px] text-[#3e4949]">{gauge.unit}</span>
                 </p>
-                <p className="mt-2 r-label text-[10px] text-[#00860a]">▲ {gauge.note}</p>
+                <p className="mt-2 r-label text-[12px] text-[#1f6f1f]">{gauge.note}</p>
                 <div className="mt-3">
                   <Bar filled={gauge.filled} tone={gauge.tone} />
                 </div>
@@ -237,32 +218,32 @@ export function RetroDesktop() {
           variant="teal"
           right={`${experience.length} RECORD(S)`}
         >
-          <div className="grid gap-4 bg-[#c0c0c0] p-3 lg:grid-cols-2">
+          <div className="grid gap-5 bg-[#c0c0c0] p-2 sm:p-4 lg:grid-cols-2">
             {experience.map((item) => (
               <SubWin
                 key={item.id}
                 title={`${fileName(item.organization)}.LOG // ${item.dates.toUpperCase()}`}
               >
-                <div className="r-paper p-4">
+                <div className="r-paper p-5 sm:p-6">
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div>
                       <h3 className="r-ui text-[1.35rem] leading-tight font-bold">{item.role}</h3>
-                      <p className="r-label text-[12px] text-[#006565]">{item.organization.toUpperCase()}</p>
+                      <p className="mt-1 r-label text-[13px] text-[#006565]">{item.organization.toUpperCase()}</p>
                     </div>
                     {item.current ? <span className="r-chip">● ACTIVE</span> : <span className="r-chip r-chip--amber">ARCHIVED</span>}
                   </div>
-                  <p className="r-sunken mt-3 bg-white p-3 text-[13px] leading-6">{item.summary}</p>
-                  <ul className="mt-3 grid gap-1.5 text-[12.5px] leading-6">
+                  <p className="r-prose mt-5">{item.summary}</p>
+                  <ul className="r-prose mt-5 grid gap-3 text-[15px] leading-[1.6]">
                     {item.points.map((point, i) => (
-                      <li key={point} className="grid grid-cols-[3.2em_1fr]">
-                        <span className="whitespace-nowrap font-mono text-[#808080]" aria-hidden="true">
+                      <li key={point} className="grid grid-cols-[2.4em_1fr]">
+                        <span className="whitespace-nowrap font-mono text-[#6b6b6b]" aria-hidden="true">
                           {i === item.points.length - 1 ? "└──" : "├──"}
                         </span>
                         <span>{point}</span>
                       </li>
                     ))}
                   </ul>
-                  <div className="mt-3 flex flex-wrap gap-1.5">
+                  <div className="mt-5 flex flex-wrap gap-2">
                     {item.areas.map((area) => (
                       <span key={area} className="r-chip">
                         {area}
@@ -283,28 +264,27 @@ export function RetroDesktop() {
           right={`${projects.length} OBJECT(S) FOUND`}
         >
           <div className="flex items-center gap-2 border-b border-[#808080] bg-[#c0c0c0] px-2 py-1.5">
-            <span className="r-label text-[11px]">LOCATION:</span>
-            <span className="r-sunken min-w-0 flex-1 truncate bg-white px-2 py-0.5 text-[12px]">
+            <span className="r-label text-[12px]">LOCATION:</span>
+            <span className="r-sunken min-w-0 flex-1 truncate bg-white px-2 py-0.5 text-[13px]">
               A:\PROJECTS\GOOGLE_PLAY\SOLO_DEVELOPER
             </span>
-            <span className="r-btn hidden px-2 py-0.5 text-[11px] sm:inline-flex">UP DIR</span>
+            <span className="r-btn hidden px-2 py-0.5 text-[12px] sm:inline-flex">UP DIR</span>
           </div>
-          <div className="grid gap-4 bg-[#c0c0c0] p-3 md:grid-cols-2">
+          <div className="grid gap-5 bg-[#c0c0c0] p-2 sm:p-4 md:grid-cols-2">
             {projects.map((project) => (
               <article key={project.id} className="r-box flex min-w-0 flex-col p-[3px]">
                 <div className="r-title r-title--olive">
                   <span>{fileName(project.name)}.EXE</span>
-                  <span className="shrink-0 text-[10px] tracking-[0.08em]">{project.kind.toUpperCase()}</span>
+                  <span className="hidden shrink-0 text-[12px] tracking-[0.06em] sm:inline">{project.kind.toUpperCase()}</span>
                 </div>
-                <div className="r-paper flex flex-1 flex-col p-3">
+                <div className="r-paper flex flex-1 flex-col p-5">
                   <div className="r-sunken r-bezel mx-auto w-full max-w-[420px] bg-black p-1">
                     <ProjectVisual project={project} />
                   </div>
-                  <h3 className="r-ui mt-4 text-[1.25rem] leading-tight font-bold uppercase">
-                    {project.name} <span className="text-[#006565]">{"// "}{project.role}</span>
-                  </h3>
-                  <p className="mt-2 text-[13px] leading-6">{project.summary}</p>
-                  <ul className="mt-3 grid gap-1 text-[12px] leading-5 text-[#3e4949]">
+                  <h3 className="r-ui mt-5 text-[1.4rem] leading-tight font-bold uppercase">{project.name}</h3>
+                  <p className="mt-1 r-label text-[13px] text-[#006565]">{project.role.toUpperCase()}</p>
+                  <p className="r-prose mt-3">{project.summary}</p>
+                  <ul className="r-prose mt-4 grid gap-2 text-[15px] leading-[1.6] text-[#3e4949]">
                     {project.highlights.map((highlight) => (
                       <li key={highlight} className="grid grid-cols-[1.4em_1fr]">
                         <span aria-hidden="true">›</span>
@@ -312,14 +292,14 @@ export function RetroDesktop() {
                       </li>
                     ))}
                   </ul>
-                  <div className="mt-3 mb-4 flex flex-wrap gap-1.5">
+                  <div className="mt-5 mb-5 flex flex-wrap gap-2">
                     {project.stack.map((item) => (
                       <span key={item} className="r-chip">
                         {item}
                       </span>
                     ))}
                   </div>
-                  <div className="mt-auto flex flex-wrap justify-end gap-2 border-t border-[#808080] pt-3">
+                  <div className="mt-auto flex flex-wrap justify-end gap-2 border-t border-[#808080] pt-4">
                     {project.links
                       .filter((link) => isHttpUrl(link.href))
                       .map((link) => (
@@ -347,15 +327,14 @@ export function RetroDesktop() {
           title="DATABASE_VIEWER.EXE - TECH_INVENTORY.DBF"
           right={`${skillGroups.reduce((total, group) => total + group.items.length, 0)} RECORDS LOADED`}
         >
-          <div className="grid gap-4 bg-[#c0c0c0] p-3 md:grid-cols-2">
+          <div className="grid gap-5 bg-[#c0c0c0] p-2 sm:p-4 md:grid-cols-2 xl:grid-cols-3">
             {skillGroups.map((group, tableIndex) => (
               <div key={group.id} className="r-box min-w-0 p-[3px]">
                 <div className="r-title r-title--teal">
                   <span>
                     [TABLE {tableIndex + 1}]: {group.label.toUpperCase()}
                   </span>
-                  <span className="shrink-0 text-[10px]">INDEX: {group.id.toUpperCase()}</span>
-                </div>
+                                  </div>
                 <div className="r-sunken overflow-x-auto">
                   <table className="r-table">
                     <thead>
@@ -369,9 +348,9 @@ export function RetroDesktop() {
                         const row = rowOffsets[tableIndex] + itemIndex + 1;
                         return (
                           <tr key={item}>
-                            <td className="text-[#808080] tabular-nums">{String(row).padStart(2, "0")}</td>
+                            <td className="text-[#6b6b6b] tabular-nums">{String(row).padStart(2, "0")}</td>
                             <td>
-                              <span className="r-link no-underline">{item}</span>
+                              <span className="text-[#000080]">{item}</span>
                             </td>
                           </tr>
                         );
@@ -386,10 +365,10 @@ export function RetroDesktop() {
 
         {/* 7. Education */}
         <Win wid="education" title="C:\SYS\ENROLL.SYS - Education" variant="teal">
-          <div className="r-paper flex flex-wrap items-center justify-between gap-3 p-4">
+          <div className="r-paper flex flex-wrap items-center justify-between gap-4 p-5 sm:p-6">
             <div>
-              <p className="r-ui text-[1.2rem] font-bold">{education.degree}</p>
-              <p className="r-label text-[12px] text-[#006565]">{education.school.toUpperCase()}</p>
+              <p className="r-ui text-[1.3rem] font-bold">{education.degree}</p>
+              <p className="mt-1 r-label text-[13px] text-[#006565]">{education.school.toUpperCase()}</p>
             </div>
             <span className="r-chip">{education.dates} {"//"} ENROLLED</span>
           </div>
@@ -397,7 +376,7 @@ export function RetroDesktop() {
 
         {/* 8. MS-DOS contact terminal */}
         <Win wid="contact" id="contact" title="MS-DOS Prompt - [COMMAND.COM - 80x25]">
-          <div className="r-crt r-sunken p-4 text-[13px] leading-6 sm:p-6">
+          <div className="r-crt r-sunken p-5 text-[15px] leading-7 sm:p-8">
             <div className="relative z-[3]">
               <p className="text-[#9cff9c]/80">
                 Starting MS-DOS...
@@ -418,7 +397,7 @@ export function RetroDesktop() {
           </div>
         </Win>
 
-        <p className="pb-4 text-center r-label text-[11px] text-white/80">
+        <p className="pb-6 text-center r-label text-[13px] text-white/90">
           © {new Date().getFullYear()} {profile.name}. MA/OS v4.0.
         </p>
       </main>
